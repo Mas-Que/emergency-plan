@@ -1,0 +1,4 @@
+interface:
+  display_name: "阿坝州应急预案拆解"
+  short_description: "把阿坝州各类应急预案整理为可追溯的分级响应机制与处置工作流程"
+  default_prompt: "使用 $aba-emergency-plan 拆解这份阿坝州应急预案，输出分级响应、组织职责、调度与处置流程。"

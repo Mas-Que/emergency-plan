@@ -1,0 +1,1198 @@
+{
+  "sample_only": true,
+  "sample_levels": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "version_id": "DEMO-FIRE",
+  "source": {
+    "enabled": false,
+    "doc_no": "虚构演练",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "inheritance": {
+      "1": {
+        "base": 2,
+        "cite": "模拟条款1",
+        "evidence": {
+          "page": 1,
+          "quote": "演练等级1沿用下一等级的演练措施。"
+        }
+      },
+      "2": {
+        "base": 3,
+        "cite": "模拟条款2",
+        "evidence": {
+          "page": 2,
+          "quote": "演练等级2沿用下一等级的演练措施。"
+        }
+      },
+      "3": {
+        "base": 4,
+        "cite": "模拟条款3",
+        "evidence": {
+          "page": 3,
+          "quote": "演练等级3沿用下一等级的演练措施。"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "fire-sr0",
+      "scope": [
+        {
+          "phase": "any_time",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-sr0",
+        "title": "演练步骤1",
+        "stage": "report",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤1，核对演练记录。",
+        "output": "演练记录",
+        "mode": "immediate",
+        "cite": "演练步骤1",
+        "evidence": [
+          {
+            "page": 1,
+            "quote": "演练步骤1，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-sr1",
+      "scope": [
+        {
+          "phase": "any_time",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-sr1",
+        "title": "演练步骤2",
+        "stage": "report",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤2，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤2",
+        "evidence": [
+          {
+            "page": 2,
+            "quote": "演练步骤2，核对演练记录。"
+          }
+        ],
+        "trigger_expression": {
+          "any": [
+            {
+              "field": "large_or_above",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "casualties",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "threat",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "dangerous_border",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_report",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "timing": {
+          "anchor": "模拟演练期间",
+          "literal": "立即"
+        }
+      }
+    },
+    {
+      "id": "fire-info",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-info",
+        "title": "演练步骤3",
+        "stage": "report",
+        "owner": "演练组",
+        "mode": "conditional",
+        "trigger": "模拟条件满足时",
+        "text": "演练步骤3，核对演练记录。",
+        "output": "演练记录",
+        "cite": "演练步骤3",
+        "evidence": [
+          {
+            "page": 3,
+            "quote": "演练步骤3，核对演练记录。"
+          }
+        ],
+        "trigger_expression": {
+          "field": "hq_info_active",
+          "op": "eq",
+          "value": true
+        },
+        "timing": {
+          "anchor": "模拟演练期间",
+          "literal": "第一时间"
+        }
+      }
+    },
+    {
+      "id": "fire-initial",
+      "scope": [
+        {
+          "phase": "any_time",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-initial",
+        "title": "演练步骤4",
+        "stage": "meet",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤4，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤4",
+        "evidence": [
+          {
+            "page": 4,
+            "quote": "演练步骤4，核对演练记录。"
+          }
+        ],
+        "review_reason": "待演练组复核"
+      }
+    },
+    {
+      "id": "fire-sp4",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            4
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sp4",
+        "title": "演练步骤5",
+        "stage": "start",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤5，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤5",
+        "evidence": [
+          {
+            "page": 5,
+            "quote": "演练步骤5，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-sp3",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            3
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sp3",
+        "title": "演练步骤6",
+        "stage": "start",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤6，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤6",
+        "evidence": [
+          {
+            "page": 6,
+            "quote": "演练步骤6，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-sp2",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            2
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sp2",
+        "title": "演练步骤7",
+        "stage": "start",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤7，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤7",
+        "evidence": [
+          {
+            "page": 7,
+            "quote": "演练步骤7，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-sp1",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sp1",
+        "title": "演练步骤8",
+        "stage": "start",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤8，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤8",
+        "evidence": [
+          {
+            "page": 8,
+            "quote": "演练步骤8，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-sm4-1",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm4-1",
+        "title": "演练步骤9",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤9，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤9",
+        "evidence": [
+          {
+            "page": 9,
+            "quote": "演练步骤9，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          },
+          {
+            "page": 2,
+            "quote": "演练等级2沿用下一等级的演练措施。"
+          },
+          {
+            "page": 3,
+            "quote": "演练等级3沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 4
+      }
+    },
+    {
+      "id": "fire-sm4-2",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm4-2",
+        "title": "演练步骤10",
+        "stage": "meet",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤10，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤10",
+        "evidence": [
+          {
+            "page": 10,
+            "quote": "演练步骤10，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          },
+          {
+            "page": 2,
+            "quote": "演练等级2沿用下一等级的演练措施。"
+          },
+          {
+            "page": 3,
+            "quote": "演练等级3沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 4
+      }
+    },
+    {
+      "id": "fire-sm4-3",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm4-3",
+        "title": "演练步骤11",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤11，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤11",
+        "evidence": [
+          {
+            "page": 11,
+            "quote": "演练步骤11，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          },
+          {
+            "page": 2,
+            "quote": "演练等级2沿用下一等级的演练措施。"
+          },
+          {
+            "page": 3,
+            "quote": "演练等级3沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 4,
+        "upgrade_review": "演练升级时避免重复派出"
+      }
+    },
+    {
+      "id": "fire-sm4-8",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm4-8",
+        "title": "演练步骤12",
+        "stage": "report",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤12，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤12",
+        "evidence": [
+          {
+            "page": 12,
+            "quote": "演练步骤12，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          },
+          {
+            "page": 2,
+            "quote": "演练等级2沿用下一等级的演练措施。"
+          },
+          {
+            "page": 3,
+            "quote": "演练等级3沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 4,
+        "timing": {
+          "anchor": "模拟演练期间",
+          "literal": "每日",
+          "frequency": "daily"
+        }
+      }
+    },
+    {
+      "id": "fire-sm3-1-meet",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm3-1-meet",
+        "title": "演练步骤13",
+        "stage": "meet",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤13，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤13",
+        "evidence": [
+          {
+            "page": 13,
+            "quote": "演练步骤13，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          },
+          {
+            "page": 2,
+            "quote": "演练等级2沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 3
+      }
+    },
+    {
+      "id": "fire-sm3-1-enter",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm3-1-enter",
+        "title": "演练步骤14",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤14，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤14",
+        "evidence": [
+          {
+            "page": 14,
+            "quote": "演练步骤14，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          },
+          {
+            "page": 2,
+            "quote": "演练等级2沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 3
+      }
+    },
+    {
+      "id": "fire-sm3-3",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm3-3",
+        "title": "演练步骤15",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤15，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤15",
+        "evidence": [
+          {
+            "page": 15,
+            "quote": "演练步骤15，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          },
+          {
+            "page": 2,
+            "quote": "演练等级2沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 3,
+        "upgrade_review": "演练升级时避免重复派出"
+      }
+    },
+    {
+      "id": "fire-sm2-1",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm2-1",
+        "title": "演练步骤16",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤16，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤16",
+        "evidence": [
+          {
+            "page": 16,
+            "quote": "演练步骤16，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 2
+      }
+    },
+    {
+      "id": "fire-sm2-2",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm2-2",
+        "title": "演练步骤17",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤17，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤17",
+        "evidence": [
+          {
+            "page": 17,
+            "quote": "演练步骤17，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 2,
+        "upgrade_review": "演练升级时避免重复派出"
+      }
+    },
+    {
+      "id": "fire-sm2-2-change",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm2-2-change",
+        "title": "演练步骤18",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤18，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤18",
+        "evidence": [
+          {
+            "page": 18,
+            "quote": "演练步骤18，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 2,
+        "review_reason": "待演练组复核"
+      }
+    },
+    {
+      "id": "fire-sm2-3",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm2-3",
+        "title": "演练步骤19",
+        "stage": "meet",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤19，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤19",
+        "evidence": [
+          {
+            "page": 19,
+            "quote": "演练步骤19，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 2
+      }
+    },
+    {
+      "id": "fire-sm2-3-expert",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1,
+            2
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm2-3-expert",
+        "title": "演练步骤20",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤20，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤20",
+        "evidence": [
+          {
+            "page": 20,
+            "quote": "演练步骤20，核对演练记录。"
+          },
+          {
+            "page": 1,
+            "quote": "演练等级1沿用下一等级的演练措施。"
+          }
+        ],
+        "origin_level": 2,
+        "review_reason": "待演练组复核"
+      }
+    },
+    {
+      "id": "fire-si1-rear",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-si1-rear",
+        "title": "演练步骤21",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤21，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤21",
+        "evidence": [
+          {
+            "page": 21,
+            "quote": "演练步骤21，核对演练记录。"
+          }
+        ],
+        "origin_level": 1
+      }
+    },
+    {
+      "id": "fire-si1-front",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-si1-front",
+        "title": "演练步骤22",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤22，核对演练记录。",
+        "output": "演练记录",
+        "mode": "parallel",
+        "cite": "演练步骤22",
+        "evidence": [
+          {
+            "page": 22,
+            "quote": "演练步骤22，核对演练记录。"
+          }
+        ],
+        "origin_level": 1
+      }
+    },
+    {
+      "id": "fire-sm1-1",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm1-1",
+        "title": "演练步骤23",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤23，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤23",
+        "evidence": [
+          {
+            "page": 23,
+            "quote": "演练步骤23，核对演练记录。"
+          }
+        ],
+        "origin_level": 1,
+        "review_reason": "待演练组复核"
+      }
+    },
+    {
+      "id": "fire-sm1-4",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练",
+          "levels": [
+            1
+          ]
+        }
+      ],
+      "source": {
+        "id": "fire-sm1-4",
+        "title": "演练步骤24",
+        "stage": "dispatch",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤24，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤24",
+        "evidence": [
+          {
+            "page": 24,
+            "quote": "演练步骤24，核对演练记录。"
+          }
+        ],
+        "origin_level": 1,
+        "trigger_expression": {
+          "field": "relief_requested",
+          "op": "eq",
+          "value": true
+        },
+        "review_reason": "待演练组复核"
+      }
+    },
+    {
+      "id": "fire-sa",
+      "scope": [
+        {
+          "phase": "any_time",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-sa",
+        "title": "演练步骤25",
+        "stage": "start",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤25，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤25",
+        "evidence": [
+          {
+            "page": 25,
+            "quote": "演练步骤25，核对演练记录。"
+          }
+        ],
+        "review_reason": "待演练组复核"
+      }
+    },
+    {
+      "id": "fire-sw8",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-sw8",
+        "title": "演练步骤26",
+        "stage": "end",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤26，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤26",
+        "evidence": [
+          {
+            "page": 26,
+            "quote": "演练步骤26，核对演练记录。"
+          }
+        ],
+        "review_reason": "待演练组复核"
+      }
+    },
+    {
+      "id": "fire-se",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-se",
+        "title": "演练步骤27",
+        "stage": "end",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤27，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤27",
+        "evidence": [
+          {
+            "page": 27,
+            "quote": "演练步骤27，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-sw9",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-sw9",
+        "title": "演练步骤28",
+        "stage": "end",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤28，核对演练记录。",
+        "output": "演练记录",
+        "mode": "gate",
+        "cite": "演练步骤28",
+        "evidence": [
+          {
+            "page": 28,
+            "quote": "演练步骤28，核对演练记录。"
+          }
+        ],
+        "depends_on": [
+          "fire-se"
+        ]
+      }
+    },
+    {
+      "id": "fire-se-notify",
+      "scope": [
+        {
+          "phase": "active_response",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-se-notify",
+        "title": "演练步骤29",
+        "stage": "end",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤29，核对演练记录。",
+        "output": "演练记录",
+        "mode": "immediate",
+        "cite": "演练步骤29",
+        "evidence": [
+          {
+            "page": 29,
+            "quote": "演练步骤29，核对演练记录。"
+          }
+        ],
+        "review_reason": "待演练组复核",
+        "depends_on": [
+          "fire-sw9"
+        ]
+      }
+    },
+    {
+      "id": "fire-lessons",
+      "scope": [
+        {
+          "phase": "recovery",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-lessons",
+        "title": "演练步骤30",
+        "stage": "review",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤30，核对演练记录。",
+        "output": "演练记录",
+        "mode": "immediate",
+        "cite": "演练步骤30",
+        "evidence": [
+          {
+            "page": 30,
+            "quote": "演练步骤30，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-county",
+      "scope": [
+        {
+          "phase": "recovery",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-county",
+        "title": "演练步骤31",
+        "stage": "review",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤31，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤31",
+        "evidence": [
+          {
+            "page": 31,
+            "quote": "演练步骤31，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-state",
+      "scope": [
+        {
+          "phase": "recovery",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-state",
+        "title": "演练步骤32",
+        "stage": "review",
+        "trigger": "模拟条件满足时",
+        "owner": "演练组",
+        "text": "演练步骤32，核对演练记录。",
+        "output": "演练记录",
+        "mode": "conditional",
+        "cite": "演练步骤32",
+        "evidence": [
+          {
+            "page": 32,
+            "quote": "演练步骤32，核对演练记录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fire-aftercare",
+      "scope": [
+        {
+          "phase": "recovery",
+          "note": "模拟演练"
+        }
+      ],
+      "source": {
+        "id": "fire-aftercare",
+        "title": "演练步骤33",
+        "stage": "review",
+        "owner": "演练组",
+        "mode": "conditional",
+        "trigger": "模拟条件满足时",
+        "text": "演练步骤33，核对演练记录。",
+        "output": "演练记录",
+        "cite": "演练步骤33",
+        "evidence": [
+          {
+            "page": 33,
+            "quote": "演练步骤33，核对演练记录。"
+          }
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "id": "large_or_above",
+      "type": "boolean",
+      "description": "较大及以上火灾"
+    },
+    {
+      "id": "casualties",
+      "type": "boolean",
+      "description": "造成人员伤亡"
+    },
+    {
+      "id": "threat",
+      "type": "boolean",
+      "description": "威胁居民区或者重要设施"
+    },
+    {
+      "id": "dangerous_border",
+      "type": "boolean",
+      "description": "省界、州界地区且危险性大"
+    },
+    {
+      "id": "other_report",
+      "type": "boolean",
+      "description": "经研判需报告的其他重要火灾"
+    },
+    {
+      "id": "hq_info_active",
+      "type": "boolean",
+      "description": "火场前线指挥部信息工作组已组建并履职"
+    },
+    {
+      "id": "relief_requested",
+      "type": "boolean",
+      "description": "县（市）人民政府或森防指已请求救助增援"
+    }
+  ]
+}
