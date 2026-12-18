@@ -1,4 +1,4 @@
-# aba-emergency-plan
+# emergency-plan
 
 用于拆解中文应急预案的 Codex Skill。支持响应分级、组织职责、报告时限、原文定位与只读流程预览。
 
@@ -7,10 +7,10 @@
 将仓库根目录放到当前用户的 Codex skills 目录，打开新会话。
 
 ```sh
-git clone https://github.com/Mas-Que/aba-emergency-plan.git ~/.codex/skills/aba-emergency-plan
+git clone https://github.com/Mas-Que/emergency-plan.git ~/.codex/skills/emergency-plan
 ```
 
-在 Codex 中输入「使用 $aba-emergency-plan 拆解我提供的预案，列出各级启动依据、处置步骤和待核事项」。
+在 Codex 中输入「使用 $emergency-plan 拆解我提供的预案，列出各级启动依据、处置步骤和待核事项」。
 
 ## 本地验证
 
