@@ -1,4 +1,4 @@
 interface:
   display_name: "应急预案拆解"
-  short_description: "把各类应急预案整理为可追溯的分级响应机制与处置工作流程"
+  short_description: "识别扫描 PDF，拆解各类应急预案的响应等级、职责、时限和处置流程"
   default_prompt: "使用 $emergency-plan 拆解这份应急预案，输出分级响应、组织职责、调度与处置流程。"

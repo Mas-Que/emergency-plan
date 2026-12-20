@@ -11,7 +11,7 @@ from rules import extract, source_refs, compact
 from native_workflow import native_nodes
 from datetime import date
 
-RULE_VERSION = "1.4.2"
+RULE_VERSION = "1.5.0"
 
 
 def _plan_identity(name):

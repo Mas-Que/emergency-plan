@@ -14,6 +14,7 @@ from skill_import import ensure, run as import_package
 from web_source import read_web
 from response_review import review_scope
 from documents import read_document
+from pdf_scan import scan_preview
 
 
 def audit(result):
@@ -36,8 +37,11 @@ def audit(result):
                 sourceStatus=view["sourceStatus"] if view else "pending")
 
 
-def build(source, package=None, *, strict=False):
+def build(source, package=None, *, strict=False, ocr="auto"):
     kind = source.suffix.lower()[1:]
+    preview_pdf = kind == "pdf" and not package and not strict
+    ensure(preview_pdf or ocr in ("auto", "off"), "指定 OCR 页仅适用于 PDF 自动稿，核验须使用原件文字层")
+    scan = None
     if kind in ("html", "htm", "shtml"):
         ensure(not package and not strict, "网页仅供离线初筛，正式核对请提供原件")
         title, pages, info = read_web(source)
@@ -46,9 +50,21 @@ def build(source, package=None, *, strict=False):
                                    published=next((v for k, v in info.items() if k.startswith("pub") and v), ""))
         result["issues"].append(dict(location="全文", reason="网页按清理后段号定位，请核对正文完整性、附件、发布层级和现行版本"))
     else:
-        ensure(kind in ("docx", "ofd", "pdf"), "请选择 OFD、文字版 PDF、DOCX 原件或已保存的网页")
-        pages = read_document(source, kind)
+        ensure(kind in ("docx", "ofd", "pdf"), "请选择 OFD、PDF、DOCX 原件或已保存的网页")
+        try:
+            pages = read_document(source.resolve(), kind)
+        except FileNotFoundError as exc:
+            if kind == "pdf" and source.is_file():
+                raise ValueError("读取 PDF 需安装 Poppler 的 pdfinfo、pdftotext 和 pdfimages") from exc
+            raise
+        if preview_pdf:
+            pages, scan = scan_preview(source, pages, ocr)
         result = json.loads(extract(source, kind, source.name, pages=pages))
+    if scan:
+        result["pdfScan"] = scan
+        # A scanned heading can also change the scope of later, text-only pages.
+        for row in result["items"] + result["workflowNodes"]:
+            row["review"] = "；".join(filter(None, [row.get("review"), "涉及扫描或未读页，须对照原件"]))
     if not package:
         result["responseReview"] = review_scope(pages, result)
     result.update(readOnly=True, preview_only=True)
@@ -74,11 +90,20 @@ def main():
     parser.add_argument("package", type=Path, nargs="?")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--strict", action="store_true", help="要求完整展示字段，仍保留待核项")
+    parser.add_argument("--ocr", default="auto", help="PDF 自动稿按需识别 auto，关闭 off，全部 all，或物理页码 2,5-7")
     args = parser.parse_args()
     try:
         require_distinct_output(args.output, [args.source, args.package])
-        result = build(args.source, args.package, strict=args.strict)
-        args.output.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+        result = build(args.source, args.package, strict=args.strict, ocr=args.ocr)
+        output = json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+        if "pdfScan" in result:
+            ensure(len(output.encode("utf-8")) <= 12 * 1024 * 1024, "扫描预览超过处理上限，请拆分原件")
+            scanned = result["pdfScan"]["pages"]
+            missed = [str(p["page"]) for p in scanned if p["status"] != "ocr"]
+            print(f"OCR 识别 {len(scanned) - len(missed)} 页，识别结果需对照原件复核")
+            if missed:
+                print("未识别页码 " + "、".join(missed) + "，原因见 pdfScan.pages")
+        args.output.write_text(output, encoding="utf-8")
         report = result["fieldAudit"]
         print(f"只读预览，{report['levels']} 个等级，{report['nodes']} 个节点，"
               f"{len(report['missing'])} 类字段缺口，{len(report['reviewNodes'])} 个节点附待核说明")

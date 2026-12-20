@@ -8,6 +8,7 @@ from extract_ofd import read_pages
 
 MAX_PAGES = 300
 MAX_TEXT = 2_000_000
+PDF_IMAGE_REVIEW = "包含大幅图像，图像中的表格或条款未提取"
 NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
@@ -40,11 +41,16 @@ def pdf_pages(path):
         if len(fields) >= 5 and fields[0].isdigit() and fields[2] == "image" and fields[3].isdigit() and fields[4].isdigit():
             if int(fields[3]) >= 480 and int(fields[4]) >= 350:
                 image_pages.add(int(fields[0]))
-    for i, page in enumerate(content.split("\f")[:int(number[1])], 1):
+    pages = content.split("\f")
+    if pages[-1] == "" and len(pages) > int(number[1]):
+        pages.pop()
+    if len(pages) != int(number[1]):
+        raise ValueError("PDF 文字层与物理页数不一致，请检查原件分页")
+    for i, page in enumerate(pages, 1):
         chars = sum(c.isalnum() for c in re.sub(r"(?m)^\s*[-—]?\s*\d+\s*[-—]?\s*$", "", page))
         reason = "没有可读取的正文文字层" if not chars else None
         if i in image_pages:
-            reason = "包含大幅图像，图像中的表格或条款未提取"
+            reason = PDF_IMAGE_REVIEW
         yield f"第 {i} 页", page.splitlines(), reason, []
 
 
