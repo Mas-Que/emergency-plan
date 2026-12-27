@@ -1,16 +1,41 @@
 # emergency-plan
 
-用于拆解中文应急预案的 Codex Skill。支持扫描 PDF、图文混合 PDF、文字 PDF、OFD 和 DOCX，可提取响应分级、组织职责、报告时限，生成有出处的只读流程预览。
+把中文应急预案整理成有原文出处的响应流程和人工核对表，用于查清哪些条款适用于本级、由谁建议或批准、各单位何时做什么。可处理 OFD、DOCX、文字 PDF、扫描或图文混合 PDF，也可离线初筛已保存的政府网页。
+
+v1.6.0 支持国家、省、市州、县区、乡镇街道、村社和单位等层级，提供 52 组专题核对提示，涵盖自然灾害、城市运行、交通运输、生产安全和民生保障等。专题提示用于提醒查漏，具体条件和职责取自原件。
 
 ## 安装
 
-当前固定版为 [v1.5.0](https://github.com/Mas-Que/emergency-plan/releases/tag/v1.5.0)。下载该版本的 `emergency-plan-1.5.0.zip`，将其中的 `emergency-plan` 目录放入 `~/.codex/skills/`，或用以下命令安装。重开 Codex 会话后使用。
+当前固定版为 [v1.6.0](https://github.com/Mas-Que/emergency-plan/releases/tag/v1.6.0)。下载 [emergency-plan-1.6.0.zip](https://github.com/Mas-Que/emergency-plan/releases/download/v1.6.0/emergency-plan-1.6.0.zip)，将其中的 `emergency-plan` 目录放入 `~/.codex/skills/`，或用以下命令安装。重开 Codex 会话后使用。
 
 ```sh
-git clone --depth 1 --branch v1.5.0 https://github.com/Mas-Que/emergency-plan.git ~/.codex/skills/emergency-plan
+git clone --depth 1 --branch v1.6.0 https://github.com/Mas-Que/emergency-plan.git ~/.codex/skills/emergency-plan
 ```
 
-在 Codex 中输入「使用 $emergency-plan 拆解我提供的预案，列出各级启动依据、处置步骤和待核事项」。
+从 ZIP 升级时，先将旧版移到技能目录之外备份，再放入新的 `emergency-plan` 文件夹。保留 `assets/city_codes.json`，缺少它会影响县级市识别。
+
+在 Codex 中输入「使用 $emergency-plan 拆解这份预案，分列本级启动、上下级联动与终止职责，附条款出处和待核问题」。
+
+## 生成核对表
+
+如需直接运行脚本，在 Skill 目录执行以下命令，文件名替换为自己的原件。使用 Python 3.10 或更高版本，PDF 依赖见下节。
+
+```sh
+python3 -B scripts/frontend_view.py 预案.docx --output 自动稿.json --review-markdown 核对表.md
+```
+
+先读核对表，再按页码、段落和原文回查自动稿。以街道防汛预案为例，市级发布预警、街道决定响应、村社接令转移应分别登记。只列预警颜色或响应级数时，保留待核项，不补写启动级别。
+
+| 自动稿字段 | 要核对的内容 |
+|---|---|
+| `planProfile` | 主体、层级依据、专题。离线市名表采用民政部 2023 年行政区划代码，需按预案生效时间复核 |
+| `responseReview` | 本级与其他层级的分级、建议、报批、签发、决定和实施。候选为空不代表没有相应职责 |
+| `indicatorReview` | 原文数值、上下限、是否包含端点、时间窗口及组合条件 |
+| `actionReview.actions` | 报送、会商、启动、处置、终止、恢复等动作，逐项检查主体、起点和时限 |
+
+自动稿标记 `skillVersion=1.6.0`，原件解析标记 `ruleVersion=1.5.1`。复核线索不改变正式等级、判据、调度权限或主流程。只有不带审阅包的自动初筛可使用 `--review-markdown`。原件和输出可能含个人或业务信息，请限定访问范围。
+
+从 v1.5.0 升级时，如果你的程序读取 `responseReview.clues`，请一并检查 `signals`。新版将无法归属、预警、终止和待核信息单列，`kind` 也细分为启动、报批、签发和实施等类别。遇到未识别类别，保留原文供人工核对。
 
 ## 扫描 PDF
 
@@ -36,7 +61,7 @@ python3 -B scripts/frontend_view.py 预案.pdf --ocr 2,5-7 --output 指定页重
 
 ## 本地验证
 
-使用 Python 3.10+。OFD、DOCX 可离线解析。在仓库根目录运行以下命令。
+OFD、DOCX 可用 Python 标准库离线解析。在仓库根目录运行以下命令。
 
 ```sh
 python3 -B -m unittest discover -s scripts
@@ -44,7 +69,7 @@ python3 -B scripts/screen_workflow.py assets/demo.json --level 1
 python3 -B scripts/frontend_view.py 预案.docx --output 初稿.json
 ```
 
-公开版仅附模拟流程，编号、引文和摘要均为演示占位。未附真实预案、项目业务配置、后台或大屏。大屏适配检查为可选项，需另行提供目标系统的 JavaScript 模块。批量回归需自备清单和原件，详见 [回归指南](references/公开预案与回归.md)。
+公开版附模拟流程和带来源的市名代码表。模拟流程的编号、引文和摘要均为演示占位。未附真实预案、项目业务配置、后台或大屏。大屏适配检查为可选项，需另行提供目标系统的 JavaScript 模块。批量回归需自备清单和原件，详见 [回归指南](references/公开预案与回归.md)。
 
 自动提取结果需要业务复核，尤其要区分本级启动与上下级配合。请勿将结果直接用于启动响应或实际调度。提交问题时请使用脱敏样例。
 

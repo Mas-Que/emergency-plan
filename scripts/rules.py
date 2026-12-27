@@ -16,6 +16,21 @@ TOPICS = {
     "groups": "组织机构", "dispatch": "力量调度", "workflow": "救援处置",
     "report": "信息报送与发布", "end": "响应调整与终止",
 }
+BRANCHES = (("临震", "临震"), ("强有感", "强有感"), ("其他有感地震", "其他有感地震"), ("有感地震事件", "有感地震"),
+            ("地震谣传", "地震谣传"), ("毗邻地震", "毗邻地震"), ("一般地震事件", "一般事件"),
+            ("其他地震事件", "其他地震事件"), ("预警", "预警"), ("汛前", "汛前"),
+            ("预案准备", "预案准备"), ("预防为主", "预防为主"))
+
+
+def special_branch(section, hazard="", parent=""):
+    if "流程图" in section:
+        return "附件流程待核"
+    for cue, label in BRANCHES:
+        if cue in section or cue in parent:
+            return label
+    if hazard == "earthquake" and re.fullmatch(r"[\d.]+\s*应急处置措施", section):
+        return "专项事件待核"
+    return ""
 
 
 def compact(text):
@@ -281,7 +296,9 @@ def general_topics(title, text, level):
     return classify(title, text, level, "general")
 
 
-def sections(pages, hazard):
+def sections(pages, hazard, branch_headings=None):
+    if branch_headings is None:
+        branch_headings = {}
     heading, label, level, attach = "", "正文", "", ""
     paragraph, section_level, group = [], "", ""
     result = []
@@ -347,6 +364,10 @@ def sections(pages, hazard):
                 if declared:
                     level, section_level = number, LEVELS[declared[1]]
                 heading, label, group = number, re.split(r"[。；]", title)[0], ""
+                # Headings without body text never reach extract(). Keep the ancestry
+                # independently of the displayed section, which is part of legacy IDs.
+                if special_branch(label):
+                    branch_headings[number] = label
                 if branch and not number.startswith(branch + "."):
                     branch = branch_title = ""
                 if re.search("预警行动|其他地震事件|地震谣传事件|临震应急|有感地震事件|毗邻地震事件", label):
@@ -541,8 +562,8 @@ def forest_response_roles(number, value):
 
 
 def restricted(section, value):
-    return bool(re.search("预警|汛前|预案准备|预防为主|其他地震事件|地震谣传事件|临震应急|一般地震事件|临震事件|有感地震事件|毗邻地震事件", section)
-                or re.search(r"(?:[一二三四五1-5ⅠⅡⅢⅣⅤ]|I+|IV)\s*级(?:以上|以下)?(?:应急)?响应", value))
+    return bool(special_branch(section)
+                or re.search(r"(?:[一二三四五1-5ⅠⅡⅢⅣⅤ]|I+|IV|V)\s*级(?:以上|以下)?(?:应急)?响应", value))
 
 
 def extract(name, pages):
@@ -572,9 +593,19 @@ def extract(name, pages):
     common_command = {}
     dispatch = []
     forest_level_one = None
+    branch_headings = {}
+
+    def parent_heading(section):
+        number = section.partition(" ")[0]
+        while "." in number:
+            number = number.rsplit(".", 1)[0]
+            if number in branch_headings:
+                return branch_headings[number]
+        return ""
+
     # Retain the parent heading separately: altering section changes legacy IDs and dispatch eligibility.
-    earthquake_branches = {}
-    specialized = sections(pages, hazard) if hazard != "general" else []
+    earthquake_branches = branch_headings
+    specialized = sections(pages, hazard, branch_headings) if hazard != "general" else []
     # A recognizable hazard does not guarantee the local plan's section numbering.
     if hazard != "general" and not any(record[3] for record in specialized) and any(
             re.match(r"^[一二三四五六七八九十]+、\s*(?:应急流程|响应分级|应急响应)", line.strip())
@@ -753,7 +784,7 @@ def extract(name, pages):
                 identity=group, inherited=not (hazard == "forest" and level == "Ⅰ级"))
     for scope, section, value, refs in dispatch:
         # A branch explicitly limited to another response or hazard is not a shared instruction.
-        shared = not scope and not restricted(section, value)
+        shared = not scope and not restricted(section, value) and not special_branch(section, hazard, parent_heading(section))
         review = "专项分支或预警，适用范围待核" if not scope and not shared else ""
         if hazard == "general":
             shared = False
@@ -781,10 +812,12 @@ def extract(name, pages):
     if not levels:
         issues.append({"location": "全文", "reason": "未可靠识别响应等级，请核对原件"})
     for item in items:
-        if earthquake_branches and item["topic"] in ("workflow", "report", "end"):
-            parent = earthquake_branches.get(".".join(item["section"].split(" ")[0].split(".")[:2]))
+        if item["topic"] in ("workflow", "dispatch", "report", "end", "criteria", "procedure", "command"):
+            parent = parent_heading(item["section"])
             if parent and parent not in item["section"]:
                 item["branchHeading"] = parent
+            if special_branch(item["section"], hazard, parent):
+                item["dispatchAllowed"] = False
         if item["topic"] in ("criteria", "dispatch"):
             item["comparisons"] = comparisons(item["value"], bounded)
     return detected_hazard, sorted(levels, key=lambda l: list(LEVELS.values()).index(l)), items, issues

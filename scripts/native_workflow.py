@@ -2,12 +2,10 @@
 import re
 from unicodedata import normalize
 
-from rules import AGENCY, LEVELS, ITEM
+from rules import AGENCY, LEVELS, ITEM, special_branch
 
 RANK = {level + "级": index for index, level in enumerate("ⅠⅡⅢⅣⅤ", 1)}
 BASE = re.compile(r"在(?:州级)?(IV|III|II|I|V|[一二三四五1-5])级响应的?基础上[，,]?(?:加强|采取)以下(?:应急)?措施")
-BRANCHES = (("临震", "临震"), ("强有感", "强有感"), ("其他有感地震", "其他有感地震"), ("地震谣传", "地震谣传"),
-            ("毗邻地震", "毗邻地震"), ("一般地震事件", "一般事件"), ("预警", "预警"))
 
 
 def _links(items):
@@ -15,7 +13,8 @@ def _links(items):
     links = {}
     for item in items:
         target = RANK.get(item["level"])
-        if not target or item["topic"] != "workflow" or "响应措施" not in item["section"]:
+        if (not target or item["topic"] != "workflow" or "响应措施" not in item["section"]
+                or special_branch(item["section"], parent=item.get("branchHeading", ""))):
             continue
         for match in BASE.finditer(normalize("NFKC", item["value"] or "")):
             base = RANK[LEVELS[match[1]]]
@@ -204,11 +203,7 @@ def native_nodes(result):
             reporting[level, section] = (item, report[0], report[1])
         parent = reporting.get((level, section)) if ITEM.match(value or "") else None
         origin = RANK.get(level)
-        branch = next((label for cue, label in BRANCHES if cue in item.get("branchHeading", section)), "")
-        if not branch and result.get("hazard") == "earthquake" and re.fullmatch(r"[\d.]+\s*应急处置措施", section):
-            branch = "专项事件待核"
-        if "流程图" in section:
-            branch = "附件流程待核"
+        branch = special_branch(section, result.get("hazard"), item.get("branchHeading", ""))
         phase = ("recovery" if stage == "review" else "before_response" if "先期处置" in section or branch == "预警"
                  else "active_response" if origin or stage == "end" else "any_time")
         window = dict(phase=phase, note=section)

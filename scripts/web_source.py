@@ -80,7 +80,18 @@ def read_web(path):
         r"^(?:扫一扫在手机|分享到[：:]|网站地图|主办[：单位]|上一篇[：:]|下一篇[：:]|关闭窗口|相关阅读[：:]?$|相关解读[：:]?$)", s)), len(lines))
     lines = lines[start:end]
     text = "".join(s for s, _ in lines)
-    if len(text) < 800 or "预案" not in title + text[:1500] or not re.search("应急响应|响应分级|应急处置|先期处置|分级响应|应急救援", text):
+    has_response = re.search("应急响应|响应分级|应急处置|先期处置|分级响应|应急救援", text)
+    if not has_response and re.search(r"(?:村|社区|街道|乡|镇).{0,35}预案",title):
+        # Some grassroots plans describe warning, evacuation and feedback without a formal response rank.
+        start = next((i for i,(s,t) in enumerate(lines) if not t and re.fullmatch(
+            r"[一1][、.．]\s*(?:基本情况|基本概况|辖区概况|总则|编制目的)",s)),0)
+        lines = lines[start:]
+        text = "".join(s for s, _ in lines)
+        body = "".join(s for s,table in lines if not table)
+        has_response = (len(body)>=800 and re.search("预警[和与及]响应|预警信息发布|预警传递",body)
+                        and re.search("人员转移|转移安置|组织撤离|组织疏散|转移避险",body)
+                        and re.search("信息反馈|信息报送|上报|巡查|抢险救援",body))
+    if len(text) < 800 or "预案" not in title + text[:1500] or not has_response:
         raise ValueError("未识别到足够的预案正文，请核对是否为通知、解读或仅有附件的页面")
     if re.search("政策解读|图解|一图读懂|征求意见|预案演练|应急预案管理办法", title):
         raise ValueError("疑似解读、草案或管理文件，请提供预案正文")
